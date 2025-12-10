@@ -47,6 +47,8 @@ $sourceFiles = @(
     "src/print.c",
     "src/json.c",
     "src/jvm.c",
+    "src/stack.c",
+    "src/heap_manager.c",
     "src/execute.c",
     "src/cli.c",
     "src/main.c"
@@ -80,24 +82,24 @@ foreach ($sourceFile in $sourceFiles) {
 Write-Host ""
 Write-Host "Linkando executável principal..." -ForegroundColor Yellow
 
-$mainExecutable = Join-Path $projectRoot "jvm.exe"
+$mainExecutable = Join-Path $projectRoot "visualizador-bytecode.exe"
 $args = $objectFiles + @("-o", $mainExecutable, "-lm")
 & gcc $args 2>&1 | Out-Null
 
 if ($LASTEXITCODE -eq 0) {
     Write-Host "✓ Compilação concluída com sucesso!" -ForegroundColor Green
     Write-Host ""
-    Write-Host "Executável criado: jvm.exe" -ForegroundColor Cyan
+    Write-Host "Executável criado: visualizador-bytecode.exe" -ForegroundColor Cyan
     Write-Host ""
     Write-Host "=== Como usar ===" -ForegroundColor Yellow
     Write-Host "Visualizar bytecode:" -ForegroundColor White
-    Write-Host "  .\jvm.exe arquivo.class" -ForegroundColor Gray
+    Write-Host "  .\visualizador-bytecode.exe arquivo.class" -ForegroundColor Gray
     Write-Host ""
-    Write-Host "Executar método main:" -ForegroundColor White
-    Write-Host "  .\jvm.exe -run arquivo.class" -ForegroundColor Gray
+    Write-Host "Executar bytecode:" -ForegroundColor White
+    Write-Host "  .\visualizador-bytecode.exe -x arquivo.class" -ForegroundColor Gray
     Write-Host ""
-    Write-Host "Executar com debug:" -ForegroundColor White
-    Write-Host "  .\jvm.exe -debug arquivo.class" -ForegroundColor Gray
+    Write-Host "Exportar JSON:" -ForegroundColor White
+    Write-Host "  .\visualizador-bytecode.exe -j arquivo.class > saida.json" -ForegroundColor Gray
     Write-Host ""
     
     # Compilar arquivo de teste Java se javac estiver disponível
